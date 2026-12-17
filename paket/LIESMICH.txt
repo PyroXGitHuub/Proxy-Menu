@@ -1,0 +1,150 @@
+﻿PROXY MENU 1.4 · Story-Modus-Menü für GTA VI auf dem PC (Vodka)
+=================================================================
+
+Nur Story-Modus, nur offline. Der ScriptHook-VI-Kern unter dem Menü schaltet sich bei
+einer Online-Sitzung selbst ab. Es gibt keine Online-Funktionen.
+
+Läuft mit GTA VI 1.0.2.1 (Xbox-Dump) unter dem Vodka-Emulator.
+
+
+INSTALLIEREN (Vodkas Mod-Loader)
+--------------------------------
+Proxy Menu ist eine Mod für Vodkas eigenen Mod-Loader: alles, was es braucht, liegt im
+Ordner "mods" dieses Pakets und gehört in den mods-Ordner neben vodka.exe.
+
+Weg A, von Hand:
+1. Vodka-Launcher öffnen > Mods > Open folder.
+2. Den INHALT des Ordners "mods" aus diesem Paket dort hineinkopieren
+   (ProxyMenu.dll und den Ordner shvi). Ersetzen bestätigen.
+3. Zurück in den Launcher: unter Mods steht jetzt ProxyMenu.dll, dort an/aus.
+   Ein altes CocoGameOver.dll dort ausschalten oder entfernen (beide zusammen gehen nicht).
+
+Weg B, automatisch: INSTALLIEREN.cmd doppelklicken.
+   - Findet Vodka selbst und kopiert alles in dessen mods-Ordner.
+   - Ein vorhandenes CocoGameOver Menu wird ersetzt und vorher nach mods-sicherung\
+     neben vodka.exe gesichert (nichts wird gelöscht).
+   - Hast du Proxy Menu im Launcher ausgeschaltet, bleibt es bei einem Update aus.
+
+Deine Einstellungen (proxy.ini) und Outfits (proxy_outfits.ini) bleiben bei Updates erhalten.
+Dann das Spiel starten und im Spiel F4 drücken (oder am Controller RB + links).
+
+Ausschalten: im Launcher unter Mods. Ganz entfernen: DEINSTALLIEREN.cmd.
+Wenn nichts erscheint: im Launcher unter Console nachsehen und mods\shvi\shvi.log ansehen
+(und bei einem Fehlerbericht auf GitHub anhängen).
+
+
+STEUERUNG
+---------
+Tastatur                         Controller
+  F4            Menü auf/zu        RB + Steuerkreuz links
+  Pfeil hoch/runter  wählen        Steuerkreuz hoch/runter
+  Pfeil links/rechts Wert ändern   Steuerkreuz links/rechts
+  Enter          OK / öffnen       A
+  Backspace      zurück            B
+  Ziffern 0-9    Betrag tippen (im Feld "Betrag")
+  →              Auto als Favorit / Ort speichern
+
+  No-Clip: W/A/S/D bewegen, E hoch, Q runter, Shift = schnell
+           (Controller: Stick, RT hoch, LT runter, Stick-Klick = schnell,
+            RB + Stick-Klick = No-Clip an/aus)
+  Horn Boost: Hupe halten (Taste N bzw. linker Stick-Klick)
+
+F5 bis F10 gehören Vodka und sind darum nicht belegbar.
+Die Menü-Taste und eigene Hotkeys stellst du im Menü unter Einstellungen ein.
+
+
+WAS DRIN IST
+------------
+- Neues Design mit 5 Farbschemata, Menü links oder rechts, Größe einstellbar.
+- Array List: zeigt am Bildschirmrand, welche Module gerade an sind.
+- Fahrzeug-Spawner nach Klassen, mit Vorschau: das Auto, auf dem der Cursor steht, steht
+  genau dort, wo es beim Spawnen hinkommt (vor dir), und zusätzlich groß und live im
+  Fenster neben dem Menü (Kamera auf das echte Modell). Enter = genau dieses Auto nehmen.
+  Vorschau, Fenster und Drehen sind im Spawner einzeln schaltbar.
+  Favoriten, zuletzt gespawnt, direkt einsteigen, altes Auto ersetzen, unzerstörbar.
+- Gespeicherte Autos (Spawner oben, Fahrzeuge, Misc): setz dich in dein getuntes Auto,
+  "Aktuelles Auto speichern", und es spawnt jederzeit wieder mit jedem Teil (Lack, Felgen,
+  Scheiben, Neon, Folien, Karosserie, Leistung). Bis 50 Autos, in mods\shvi\proxy_garage.ini.
+  Das Tuning speichern und anbauen braucht ViceHook (sonst nur das Modell).
+- Misc: "Letztes Auto herholen" und "Gespeichertes Auto rufen", wie die Scooter Bros-App
+  auf dem Handy. Die App selbst kommt erst in Kapitel 2 (Mission "Moses"); früher
+  einschalten kann das Menü sie nicht, weil nicht bekannt ist, wie das Spiel sie freigibt.
+- Werkstatt: gespawnte Autos bekommen den Peilsender abgenommen und gehören dir,
+  damit dich die Werkstatt reinlässt. Dazu "Peilsender entfernen" für jedes Auto und
+  "Zur passenden Werkstatt" (Teleport mit dem Auto zur Werkstatt, die zur Klasse passt).
+- Auto umdrehen (Flip) per Knopf oder Hotkey, und Auto-Flip, wenn es umkippt.
+- Horn Boost: Hupe halten und das Auto zieht an (Sanft / Kick / Rakete, Stärke, Höchsttempo).
+- Geld & Konten: Bargeld und BuckMe hinzufügen, genau setzen, Bargeld abziehen,
+  Bargeld-Sperre und BuckMe-Sperre. Grenzen des Spiels: Bargeld höchstens $20.000,
+  BuckMe bis zum Limit des Kontos ($15.000 am Anfang, wächst mit der Story); BuckMe kann
+  das Menü nur erhöhen. Gesenktes Bargeld zeigt die Geldanzeige erst beim nächsten Einkauf.
+  Free Shopping und die Sperren gehen aus, wenn du von Hand weniger einstellst.
+- Free Shopping (Geld & Konten): kaufen ohne Kosten, auch ab $0. Bargeld bleibt auf $20.000,
+  BuckMe wird bis zum Limit gefüllt; was du ausgibst, kommt sofort zurück. Das Spiel prüft
+  weiter selbst: BuckMe-Preise gehen erst mit BuckMe-Konto (Story-Mission "Buck Me",
+  Kapitel 1) und nur bis zum Limit des Kontos. "BuckMe-Konto freischalten" besteht
+  "Buck Me" per ViceHook, sobald sie angeboten wird (nicht getestet, Spielstand sichern).
+- Story & Missionen: Missions-Modus (ein Schalter für Godmode, nie gesucht, Munition, ...),
+  Angreifer ausschalten, zum Missionsziel; Missionen bestehen, zu Kapiteln oder
+  Missionen springen, Story abschließen (diese Teile brauchen ViceHook, siehe unten).
+- Teleport: Wegpunkt, Werkstätten mit Namen, Flughäfen, Militär, Polizei, Wahrzeichen,
+  Clubs, 8 eigene Orte (bleiben gespeichert), No-Clip.
+- Spieler, Waffen, Welt (Zeit, Zeitlupe, Wetter, Verkehr), Kamera & Look, Kleidung
+  (Outfits speichern), Alijos, NPCs & Objekte.
+- Deutsch und Englisch.
+
+
+STORY & MISSIONEN: WICHTIG
+--------------------------
+Missionen bestehen und zu Kapiteln springen greift in den Story-Ablauf des Spiels ein.
+Das nutzt den geprüften Code von ViceHook (kostenlos, MIT, github.com/0x000NULL/vicehook).
+Ist ViceHook nicht installiert, zeigt das Menü das an; alles andere funktioniert trotzdem.
+ViceHook kommt ebenfalls in den mods-Ordner neben vodka.exe (der Vodka-Launcher erkennt es).
+proxy_menu.asi liegt bewusst in mods\shvi\plugins\ und nicht direkt neben ViceHook: so lädt
+nur ScriptHook VI das Menü, nicht ViceHook ein zweites Mal.
+
+- VORHER DEN SPIELSTAND SICHERN. Nichts davon lässt sich rückgängig machen, und das Spiel
+  speichert danach selbst (Autosave).
+- Nur in der freien Fahrt. Eine LAUFENDE Mission kann man nicht sofort beenden: Das Spiel
+  hält den Story-Ablauf an, solange eine Mission läuft. Bestehe Missionen, bevor sie
+  starten ("Angebotene Missionen" oder "Selbststartende Missionen vormerken").
+- "Story abschließen" ist eine Kette aus ViceHooks Bausteinen, aber selbst nicht im
+  Spiel getestet.
+- ViceHook und ScriptHook VI laden unter Vodka zusammen (im Log bestätigt).
+  Wenn es Probleme macht: ViceHook wieder entfernen.
+- Den Missionsort gibt das Spiel nicht heraus: Setz auf der Karte einen Wegpunkt auf das
+  Missions-Symbol und nimm "Zum Missionsziel".
+
+
+EHRLICH GESAGT
+--------------
+- Nicht jede Option ist im Spiel getestet. Mit "EXP" markierte Optionen sind im Spiel
+  noch nicht bestätigt und können fehlschlagen (unter Einstellungen > Experimentelle
+  Optionen freischalten).
+- Die Zuordnung "welche Werkstatt für welche Klasse" ist eine Empfehlung nach den Namen
+  der Werkstätten, nicht vom Spiel vorgegeben.
+- Die Ortspositionen stammen von der Community (map.gtadb.org) und sind ungefähr;
+  du landest auf dem Boden daneben. Strip-Clubs sind in diesen Daten nicht enthalten.
+- Bei einigen Polizei- und Militärmodellen lässt das Spiel den Peilsender nicht entfernen.
+- Kein Tuning/Lackieren im Menü: das Spiel hat dafür keine Funktionen wie GTA V.
+
+
+CREDITS UND LIZENZEN
+--------------------
+Proxy Menu ist freie Software unter der GPL-3.0 (LIZENZ-GPL-3.0.txt). Der komplette
+Quellcode liegt bei (quellcode.zip).
+
+- CocoGameOver Menu 2.4.3 von CocoGameOver (GPL-3.0): die Grundlage dieses Menüs.
+- ScriptHook VI (GPL-3.0): Plugin-Kern und Trainer-Engine.
+- Kerosene, Copyright (c) 2026 ACDevkit und die Kerosene-Mitwirkenden (MIT):
+  Geld-Funktionen, Peilsender entfernen, Teleport-Landung, Ortsdaten-Aufbereitung.
+  Mit Dank an deren Quellen: KillianG (gta6-mod-sdk), letilav0 (VISE), worldsmith,
+  woxa99, realKarasu, Storm.
+- ViceHook, Copyright (c) 2026 Ethan Aldrich (MIT): Story-Ablauf (bestehen, springen),
+  die Liste der Story-Missionen und Fahrzeugteile lesen/anbauen (gespeicherte Autos).
+- Ortspositionen: "GTA VI Landmarks Data" von gtadb.org und Mitwirkenden (CC BY 4.0),
+  https://map.gtadb.org (umformatiert, Auswahl).
+
+Die MIT-Lizenztexte stehen in LIZENZEN-DRITTE.txt.
+GTA VI ist eine Marke von Rockstar Games / Take-Two. Dieses Projekt steht in keiner
+Verbindung zu ihnen.

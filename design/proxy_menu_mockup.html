@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Proxy Menu – Design-Mockup</title>
+<style>
+  /* Mockup of the in-game look. Only things the overlay can draw are used for the menu itself:
+     plain rectangles (gradients = many thin rects in game), text in Segoe UI / Segoe UI Bold / Bahnschrift. */
+  :root {
+    --cyan: #00e5ff;
+    --violet: #8b5cf6;
+    --pink: #ec4899;
+    --gold: #fbbf24;
+    --text: #e6e9f2;
+    --dim: #7c8298;
+    --panel: rgba(8, 9, 16, 0.94);
+    --panel2: rgba(4, 5, 10, 0.95);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  body { font-family: "Segoe UI", sans-serif; color: var(--text); position: relative; }
+  .disp { font-family: "Bahnschrift", "Segoe UI", sans-serif; }
+
+  /* ---------- background placeholder scene ---------- */
+  #scene { position: absolute; inset: 0; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 55%, transparent 45%, rgba(0,0,0,.65) 100%); pointer-events: none; }
+
+  /* ---------- menu ---------- */
+  .menu { position: absolute; right: 64px; top: 80px; width: 500px; }
+  .header { position: relative; height: 120px; background: #07080e; overflow: hidden; }
+  .header::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg, rgba(0,229,255,.20) 0%, rgba(139,92,246,.24) 55%, rgba(236,72,153,.16) 100%); }
+  .header::after { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
+  .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,229,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.07) 1px, transparent 1px);
+    background-size: 24px 24px; }
+  .logo { position: absolute; left: 26px; top: 14px; font-size: 66px; font-weight: 700; letter-spacing: 9px; color: #fff; z-index: 2;
+    text-shadow: -3px 0 rgba(0,229,255,.85), 3px 0 rgba(236,72,153,.70); }
+  .tag-menu { position: absolute; left: 292px; top: 36px; z-index: 2; border: 1px solid var(--cyan); color: var(--cyan);
+    font-size: 13px; letter-spacing: 5px; padding: 3px 6px 3px 10px; background: rgba(0,229,255,.08); }
+  .ver { position: absolute; left: 30px; top: 92px; z-index: 2; font-size: 12px; letter-spacing: 3px; color: #a9b0c8; }
+  .ver b { color: var(--cyan); font-weight: 400; }
+  .hex { position: absolute; right: 22px; top: 18px; z-index: 2; font-size: 11px; letter-spacing: 2px; color: rgba(0,229,255,.55); text-align: right; line-height: 16px; }
+  .bars { position: absolute; right: 22px; bottom: 16px; z-index: 2; display: flex; gap: 3px; align-items: flex-end; }
+  .bars i { display: block; width: 4px; background: var(--cyan); opacity: .8; }
+  .corner { position: absolute; width: 14px; height: 14px; z-index: 3; border-color: var(--cyan); border-style: solid; border-width: 0; }
+  .c-tl { left: 6px; top: 6px; border-left-width: 2px; border-top-width: 2px; }
+  .c-tr { right: 6px; top: 6px; border-right-width: 2px; border-top-width: 2px; }
+  .c-bl { left: 6px; bottom: 6px; border-left-width: 2px; border-bottom-width: 2px; }
+  .c-br { right: 6px; bottom: 6px; border-right-width: 2px; border-bottom-width: 2px; }
+  .stripe { height: 4px; background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink)); }
+
+  .sub { height: 36px; background: var(--panel2); display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 22px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #8d93aa; }
+  .sub .here { color: var(--cyan); }
+  .sub .sep { color: #4b5066; margin: 0 7px; }
+  .sub .count { color: #fff; letter-spacing: 1px; }
+
+  .rows { background: var(--panel); position: relative; }
+  .row { height: 40px; display: flex; align-items: center; padding: 0 20px 0 22px; font-size: 17px; position: relative; }
+  .row .label { flex: 1; white-space: nowrap; }
+  .row .meta { font-size: 12px; color: var(--dim); letter-spacing: 1px; }
+  .row .arrow { color: var(--cyan); font-size: 15px; margin-left: 10px; }
+  .row.dim .label { color: #5c6178; }
+  .row.sel { background: linear-gradient(90deg, rgba(0,229,255,.30) 0%, rgba(139,92,246,.20) 65%, rgba(139,92,246,.06) 100%); }
+  .row.sel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--cyan); }
+  .row.sel::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    border-top: 1px solid rgba(0,229,255,.55); border-bottom: 1px solid rgba(139,92,246,.45); pointer-events: none; }
+  .row.sel .label { color: #fff; font-weight: 600; }
+  .row.sel .meta { color: #cfefff; }
+  .section { height: 30px; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 22px; background: rgba(3,4,8,.92); }
+  .section span { font-size: 11.5px; letter-spacing: 3.5px; color: var(--cyan); white-space: nowrap; }
+  .section i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(0,229,255,.45), rgba(139,92,246,.10)); }
+  .section em { font-style: normal; font-size: 11px; color: var(--dim); letter-spacing: 1px; }
+
+  .fav { font-size: 10px; letter-spacing: 2px; color: #1a1300; background: var(--gold); padding: 1px 5px 1px 7px; margin-right: 10px; font-weight: 700; }
+  .key { display: inline-block; border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 10.5px; letter-spacing: 1.2px; padding: 1px 6px; margin-right: 6px; background: rgba(255,255,255,.06); }
+  .row.sel .key { border-color: var(--cyan); color: var(--cyan); background: rgba(0,229,255,.10); }
+  .act { font-size: 11px; letter-spacing: 2px; color: #fff; }
+
+  .sw { width: 44px; height: 20px; position: relative; background: #252836; border: 1px solid #3a3e52; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 14px; background: #8a90a6; }
+  .sw.on { background: rgba(0,229,255,.25); border-color: var(--cyan); }
+  .sw.on::after { left: 24px; background: var(--cyan); }
+  .sw-txt { font-size: 10.5px; letter-spacing: 2px; color: var(--dim); margin-right: 10px; width: 28px; text-align: right; }
+  .sw-txt.on { color: var(--cyan); }
+
+  .slider { display: flex; align-items: center; gap: 10px; }
+  .track { width: 130px; height: 6px; background: #22252f; position: relative; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+  .knob { position: absolute; top: -5px; width: 4px; height: 16px; background: #fff; }
+  .val { font-size: 13px; color: #fff; min-width: 70px; text-align: right; }
+  .choice { font-size: 14px; color: #fff; }
+  .choice b { color: var(--cyan); font-weight: 400; margin: 0 8px; }
+
+  .footer { height: 40px; background: #05060b; display: flex; align-items: center; padding: 0 16px 0 22px; gap: 14px; font-size: 12px; color: #9aa0b8; }
+  .footer .key { margin-right: 5px; }
+  .footer .brand { margin-left: auto; color: var(--cyan); font-size: 11px; letter-spacing: 3px; }
+  .bottomline { height: 2px; background: linear-gradient(90deg, var(--pink), var(--violet) 45%, var(--cyan)); }
+
+  .desc { margin-top: 8px; background: var(--panel); padding: 12px 18px 13px 18px; position: relative; }
+  .desc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--violet); }
+  .desc h4 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .desc p { font-size: 13px; color: #a3a9c0; line-height: 18px; }
+
+  /* ---------- vehicle info card ---------- */
+  .card { position: absolute; right: 580px; top: 80px; width: 320px; background: var(--panel); }
+  .card .top { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--panel2);
+    font-size: 11px; letter-spacing: 3px; color: var(--cyan); }
+  .live { color: #ff4d8d; letter-spacing: 2px; display: flex; align-items: center; gap: 6px; }
+  .live i { width: 8px; height: 8px; background: #ff4d8d; display: block; }
+  .card .body { padding: 16px 18px 18px; }
+  .card .name { font-size: 38px; font-weight: 700; letter-spacing: 2px; color: #fff; line-height: 42px;
+    text-shadow: -2px 0 rgba(0,229,255,.55), 2px 0 rgba(236,72,153,.45); }
+  .chips { display: flex; gap: 8px; margin: 8px 0 14px; }
+  .chip { font-size: 11px; letter-spacing: 2px; padding: 2px 8px; border: 1px solid var(--cyan); color: var(--cyan); }
+  .chip.gold { border-color: var(--gold); color: var(--gold); }
+  .kv { display: flex; justify-content: space-between; font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .kv span:first-child { color: var(--dim); }
+  .kv .ok { color: #34d399; }
+  .ctrl { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; row-gap: 7px; column-gap: 6px; align-items: center; font-size: 13px; color: #c3c8da; }
+  .card .stripe { height: 2px; }
+  .ctrl .key { width: 58px; text-align: center; justify-self: start; }
+
+  /* ---------- toast ---------- */
+  .toast { position: absolute; left: 48px; top: 48px; width: 400px; background: rgba(8,9,16,.92); padding: 12px 16px 14px 22px; }
+  .toast::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--cyan), var(--violet)); }
+  .toast .t1 { font-size: 11px; letter-spacing: 3.5px; color: var(--cyan); margin-bottom: 3px; }
+  .toast .t2 { font-size: 15px; color: #fff; }
+  .toast .t2 b { color: var(--cyan); font-weight: 600; }
+  .toast .prog { position: absolute; left: 4px; bottom: 0; height: 2px; width: 62%; background: var(--cyan); opacity: .8; }
+
+  .note { position: absolute; left: 48px; bottom: 34px; font-size: 13px; color: rgba(255,255,255,.55); letter-spacing: .3px; }
+  .note b { color: rgba(255,255,255,.8); font-weight: 600; }
+  .annot { position: absolute; font-size: 14px; color: rgba(255,255,255,.75); font-style: italic; }
+
+  /* ---------- array list (active modules HUD) ---------- */
+  .alist { position: absolute; left: 40px; top: 36px; }
+  .alist .wm { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .alist .wm b { font-size: 30px; font-weight: 700; letter-spacing: 5px; color: #fff; text-shadow: -2px 0 rgba(0,229,255,.85), 2px 0 rgba(236,72,153,.7); }
+  .alist .wm span { font-size: 11px; letter-spacing: 3px; color: #9aa0b8; }
+  .alist .wm span em { font-style: normal; color: var(--cyan); }
+  .alist .it { height: 28px; display: flex; align-items: center; width: fit-content; background: rgba(6,7,12,.80); padding: 0 14px 0 11px;
+    border-left: 3px solid; font-size: 15px; font-weight: 600; letter-spacing: .3px; }
+  .alist .it small { font-size: 12px; font-weight: 400; color: #8d93aa; margin-left: 8px; }
+
+  /* ---------- money page ---------- */
+  .money { font-size: 16px; font-weight: 600; color: #fff; }
+  .money small { font-size: 12px; font-weight: 400; color: var(--dim); margin-left: 6px; }
+  .capbar { width: 70px; height: 4px; background: #22252f; margin-right: 12px; position: relative; }
+  .capbar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #34d399, var(--gold)); }
+  .input { border: 1px solid var(--cyan); background: rgba(0,229,255,.10); padding: 1px 10px 1px 12px; font-size: 16px; color: #fff; font-weight: 600; display: flex; align-items: center; }
+  .input .caret { width: 2px; height: 18px; background: var(--cyan); margin-left: 3px; }
+  .input .dollar { color: var(--cyan); margin-right: 6px; font-weight: 400; }
+
+  .view2, .view3 { display: none; }
+  body.v2 .view1, body.v3 .view1 { display: none; }
+  body.v2 .view2 { display: block; }
+  body.v3 .view3 { display: block; }
+</style>
+</head>
+<body>
+
+<svg id="scene" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a1f"/>
+      <stop offset=".35" stop-color="#1a1240"/>
+      <stop offset=".55" stop-color="#4a1d5c"/>
+      <stop offset=".64" stop-color="#a0365f"/>
+      <stop offset=".68" stop-color="#ff7a59"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffb37a" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#ff5f7e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff5f7e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1030"/>
+      <stop offset=".25" stop-color="#0e0a1c"/>
+      <stop offset="1" stop-color="#050409"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f55"/>
+      <stop offset=".45" stop-color="#1b1e2b"/>
+      <stop offset="1" stop-color="#0b0c13"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd8ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1a2240" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="740" fill="url(#sky)"/>
+  <ellipse cx="760" cy="720" rx="520" ry="260" fill="url(#sun)"/>
+  <g id="far"></g>
+  <g id="near"></g>
+  <g id="palms" fill="#06050c"></g>
+  <rect y="728" width="1920" height="352" fill="url(#ground)"/>
+  <g id="lines" stroke="#ff4fa3" stroke-opacity=".10" stroke-width="1"></g>
+  <rect y="726" width="1920" height="3" fill="#ff7a59" opacity=".35"/>
+
+  <!-- car silhouette placeholder (in game: the real 3D model, turning) -->
+  <g class="view1" id="car" transform="translate(300,610) scale(1.05)">
+    <ellipse cx="350" cy="214" rx="360" ry="26" fill="url(#shadow)"/>
+    <path d="M30,168 C28,146 48,134 92,128 L196,116 C236,86 300,64 384,62 C446,61 500,76 552,104 L628,118 C664,124 684,138 688,156 L690,176 C690,186 683,190 672,190 L612,190 A58,58 0 0 0 500,190 L236,190 A58,58 0 0 0 124,190 L50,190 C38,190 30,184 30,174 Z" fill="url(#body)" stroke="#00e5ff" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M226,116 C264,90 314,74 382,72 C436,72 476,84 514,106 L392,112 Z" fill="url(#glass)"/>
+    <path d="M100,132 L196,120 C240,90 304,70 384,68 C444,67 496,82 546,108" fill="none" stroke="#00e5ff" stroke-opacity=".9" stroke-width="2"/>
+    <path d="M640,126 L686,146 L688,156 L646,146 Z" fill="#dff6ff"/>
+    <path d="M34,150 L70,140 L72,152 L36,160 Z" fill="#ff2a5f"/>
+    <path d="M300,150 L470,146" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+    <g>
+      <circle cx="180" cy="190" r="46" fill="#07070b"/>
+      <circle cx="180" cy="190" r="30" fill="#1d2030" stroke="#8b5cf6" stroke-opacity=".7" stroke-width="2"/>
+      <circle cx="180" cy="190" r="7" fill="#00e5ff"/>
+      <circle cx="556" cy="190" r="46" fill="#07070b"/>
+      <circle cx="556" cy="190" r="30" fill="#1d2030" stroke="#8b5cf6" stroke-opacity=".7" stroke-width="2"/>
+      <circle cx="556" cy="190" r="7" fill="#00e5ff"/>
+    </g>
+    <path d="M140,262 C260,300 460,300 580,262" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 7"/>
+    <path d="M572,252 L584,262 L568,270" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  </g>
+</svg>
+<div class="vignette"></div>
+
+<div class="annot view1" style="left:548px; top:944px;">↻ echtes 3D-Modell, dreht sich langsam</div>
+
+<!-- ===================== VIEW 1: spawner with preview ===================== -->
+<div class="toast view1">
+  <div class="t1 disp">PROXY MENU</div>
+  <div class="t2">Geladen · <b>F4</b> oder <b>RB + ◄</b> zum Öffnen</div>
+  <div class="prog"></div>
+</div>
+
+<div class="card view1">
+  <div class="top disp"><span>FAHRZEUG-VORSCHAU</span><span class="live"><i></i>LIVE</span></div>
+  <div class="stripe"></div>
+  <div class="body">
+    <div class="name disp">ITALI RSX</div>
+    <div class="chips"><span class="chip disp">SUPERSPORT</span><span class="chip gold disp">FAVORIT</span></div>
+    <div class="kv"><span>Modell</span><span>italirsx</span></div>
+    <div class="kv"><span>Klasse</span><span>Super</span></div>
+    <div class="kv"><span>Sitzplätze</span><span>2</span></div>
+    <div class="kv"><span>Status</span><span class="ok">● Modell geladen</span></div>
+    <div class="ctrl">
+      <span class="key disp">ENTER</span><span>Spawnen</span>
+      <span class="key disp">→</span><span>Favorit an / aus</span>
+      <span class="key disp">←</span><span>Zurück</span>
+    </div>
+  </div>
+</div>
+
+<div class="menu view1">
+  <div class="header">
+    <div class="grid"></div>
+    <div class="logo disp">PROXY</div>
+    <div class="tag-menu disp">MENU</div>
+    <div class="ver disp"><b>v1.0</b> &nbsp;·&nbsp; STORY MODE &nbsp;·&nbsp; F4</div>
+    <div class="hex disp">0x50 52 4F 58 59<br>SHVI · 1.0.2.1</div>
+    <div class="bars"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:22px;opacity:.35"></i></div>
+    <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+  </div>
+  <div class="stripe"></div>
+  <div class="sub"><span>Fahrzeuge<span class="sep">›</span>Spawner<span class="sep">›</span><span class="here">Supersport</span></span><span class="count">03 / 09</span></div>
+  <div class="rows">
+    <div class="section"><span class="disp">SUPERSPORT</span><i></i><em class="disp">7</em></div>
+    <div class="row"><span class="label">Emerus</span><span class="meta disp">emerus</span></div>
+    <div class="row"><span class="label">Furia</span><span class="meta disp">furia</span></div>
+    <div class="row sel"><span class="label">Itali RSX</span><span class="fav disp">FAV</span><span class="key disp">ENTER</span><span class="act disp">SPAWNEN</span></div>
+    <div class="row"><span class="label">Tempesta</span><span class="meta disp">tempesta</span></div>
+    <div class="row"><span class="label">Thrax</span><span class="meta disp">thrax</span></div>
+    <div class="row"><span class="label">Vitello</span><span class="meta disp">vitello</span></div>
+    <div class="row"><span class="label">Zorrusso</span><span class="fav disp">FAV</span><span class="meta disp">zorrusso</span></div>
+    <div class="section"><span class="disp">SPAWN-OPTIONEN</span><i></i></div>
+    <div class="row"><span class="label">Direkt einsteigen</span><span class="sw-txt on disp">AN</span><div class="sw on"></div></div>
+    <div class="row"><span class="label">Altes Auto ersetzen</span><span class="sw-txt disp">AUS</span><div class="sw"></div></div>
+  </div>
+  <div class="footer">
+    <span><span class="key disp">↑↓</span>Navigieren</span>
+    <span><span class="key disp">ENTER</span>Wählen</span>
+    <span><span class="key disp">←</span>Zurück</span>
+    <span><span class="key disp">F4</span>Zu</span>
+    <span class="brand disp">PROXY</span>
+  </div>
+  <div class="bottomline"></div>
+  <div class="desc">
+    <h4>Itali RSX</h4>
+    <p>Spawnt 6 m vor dir. Kurz stehen bleiben zeigt das Auto links als 3D-Vorschau.</p>
+  </div>
+</div>
+
+<!-- ===================== VIEW 2: horn boost page ===================== -->
+<div class="toast view2">
+  <div class="t1 disp">HORN BOOST</div>
+  <div class="t2"><b>AN</b> · Hupe halten (<b>N</b> / <b>L3</b>) zum Boosten</div>
+  <div class="prog"></div>
+</div>
+
+<div class="menu view2">
+  <div class="header">
+    <div class="grid"></div>
+    <div class="logo disp">PROXY</div>
+    <div class="tag-menu disp">MENU</div>
+    <div class="ver disp"><b>v1.0</b> &nbsp;·&nbsp; STORY MODE &nbsp;·&nbsp; F4</div>
+    <div class="hex disp">0x50 52 4F 58 59<br>SHVI · 1.0.2.1</div>
+    <div class="bars"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:22px;opacity:.35"></i></div>
+    <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+  </div>
+  <div class="stripe"></div>
+  <div class="sub"><span>Fahrzeuge<span class="sep">›</span><span class="here">Fahrspaß</span></span><span class="count">01 / 10</span></div>
+  <div class="rows">
+    <div class="section"><span class="disp">HORN BOOST</span><i></i></div>
+    <div class="row sel"><span class="label">Horn Boost</span><span class="sw-txt on disp">AN</span><div class="sw on"></div></div>
+    <div class="row"><span class="label">Boost-Stärke</span><div class="slider"><div class="track"><div class="fill" style="width:70%"></div><div class="knob" style="left:89px"></div></div><span class="val">70 %</span></div></div>
+    <div class="row"><span class="label">Max. Tempo</span><div class="slider"><div class="track"><div class="fill" style="width:80%"></div><div class="knob" style="left:102px"></div></div><span class="val">320 km/h</span></div></div>
+    <div class="row"><span class="label">Modus</span><span class="choice"><b>‹</b>Sanft<b>›</b></span></div>
+    <div class="row"><span class="label">Auslöser</span><span class="choice"><b>‹</b>Hupe (N / L3)<b>›</b></span></div>
+    <div class="section"><span class="disp">TURBO &amp; SPRÜNGE</span><i></i></div>
+    <div class="row"><span class="label">Fahrzeug-Sprung</span><span class="sw-txt disp">AUS</span><div class="sw"></div></div>
+    <div class="row"><span class="label">Nach oben schleudern</span><span class="arrow">►</span></div>
+    <div class="section"><span class="disp">SCHUTZ</span><i></i></div>
+    <div class="row"><span class="label">Unzerstörbar</span><span class="sw-txt on disp">AN</span><div class="sw on"></div></div>
+    <div class="row"><span class="label">Auto-Reparatur</span><span class="sw-txt on disp">AN</span><div class="sw on"></div></div>
+  </div>
+  <div class="footer">
+    <span><span class="key disp">↑↓</span>Navigieren</span>
+    <span><span class="key disp">◄ ►</span>Ändern</span>
+    <span><span class="key disp">←</span>Zurück</span>
+    <span class="brand disp">PROXY</span>
+  </div>
+  <div class="bottomline"></div>
+  <div class="desc">
+    <h4>Horn Boost</h4>
+    <p>Hupe halten und das Auto schießt nach vorne. Stärke und Tempo-Limit stellst du darunter ein.</p>
+  </div>
+</div>
+
+<!-- ===================== VIEW 3: money page + array list ===================== -->
+<div class="alist view3">
+  <div class="wm"><b class="disp">PROXY</b><span class="disp">v1.0 · <em>7 AKTIV</em></span></div>
+  <div class="it" style="border-color:#00e5ff;color:#00e5ff">Unendliche Munition</div>
+  <div class="it" style="border-color:#2bc0fb;color:#2bc0fb">Horn Boost<small>70 %</small></div>
+  <div class="it" style="border-color:#5a9cf8;color:#5a9cf8">Auto-Reparatur</div>
+  <div class="it" style="border-color:#8b5cf6;color:#8b5cf6">BuckMe halten</div>
+  <div class="it" style="border-color:#a957d8;color:#a957d8">Unzerstörbar</div>
+  <div class="it" style="border-color:#cb50b7;color:#cb50b7">Nie gesucht</div>
+  <div class="it" style="border-color:#ec4899;color:#ec4899">Godmode</div>
+</div>
+
+<div class="toast view3" style="top:330px; left:40px;">
+  <div class="t1 disp">BUCKME · JASON</div>
+  <div class="t2"><b>+$5.000.000</b> hinzugefügt · neuer Stand $6.250.000</div>
+  <div class="prog"></div>
+</div>
+
+<div class="menu view3">
+  <div class="header">
+    <div class="grid"></div>
+    <div class="logo disp">PROXY</div>
+    <div class="tag-menu disp">MENU</div>
+    <div class="ver disp"><b>v1.0</b> &nbsp;·&nbsp; STORY MODE &nbsp;·&nbsp; F4</div>
+    <div class="hex disp">0x50 52 4F 58 59<br>SHVI · 1.0.2.1</div>
+    <div class="bars"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:22px;opacity:.35"></i></div>
+    <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+  </div>
+  <div class="stripe"></div>
+  <div class="sub"><span>Hauptmenü<span class="sep">›</span><span class="here">Geld &amp; Konten</span></span><span class="count">04 / 09</span></div>
+  <div class="rows">
+    <div class="section"><span class="disp">KONTOSTAND · JASON</span><i></i></div>
+    <div class="row"><span class="label">Bargeld</span><div class="capbar"><i style="width:62%"></i></div><span class="money">$12.480<small>/ 20.000</small></span></div>
+    <div class="row"><span class="label">BuckMe (Bank)</span><span class="money">$1.250.000</span></div>
+    <div class="section"><span class="disp">GELD ÄNDERN</span><i></i></div>
+    <div class="row"><span class="label">Konto</span><span class="choice"><b>‹</b>BuckMe (Bank)<b>›</b></span></div>
+    <div class="row sel"><span class="label">Betrag</span><span class="key disp">0-9</span><div class="input"><span class="dollar">$</span>5.000.000<span class="caret"></span></div></div>
+    <div class="row"><span class="label">Schnellbetrag</span><span class="choice"><b>‹</b>+1 Mio<b>›</b></span></div>
+    <div class="row"><span class="label">Hinzufügen</span><span class="meta disp">+ BETRAG</span><span class="arrow">►</span></div>
+    <div class="row"><span class="label">Genau auf Betrag setzen</span><span class="arrow">►</span></div>
+    <div class="section"><span class="disp">SPERREN</span><i></i></div>
+    <div class="row"><span class="label">Bargeld einfrieren</span><span class="sw-txt disp">AUS</span><div class="sw"></div></div>
+    <div class="row"><span class="label">BuckMe nie weniger</span><span class="sw-txt on disp">AN</span><div class="sw on"></div></div>
+  </div>
+  <div class="footer">
+    <span><span class="key disp">0-9</span>Tippen</span>
+    <span><span class="key disp">ENTER</span>Bestätigen</span>
+    <span><span class="key disp">←</span>Löschen</span>
+    <span class="brand disp">PROXY</span>
+  </div>
+  <div class="bottomline"></div>
+  <div class="desc">
+    <h4>Betrag eingeben</h4>
+    <p>Zahl direkt mit den Zifferntasten tippen. Am Controller: ◄ ► Stelle wählen, ↑↓ Ziffer ändern. Bargeld geht im Spiel höchstens bis $20.000 pro Charakter.</p>
+  </div>
+</div>
+
+<div class="note"><b>MOCKUP</b> · Hintergrund und Auto-Silhouette sind Platzhalter. Im Spiel steht dort das echte Auto.</div>
+
+<script>
+  if (location.hash === '#2') document.body.classList.add('v2');
+  if (location.hash === '#3') document.body.classList.add('v3');
+  // deterministic skyline
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const far = document.getElementById('far'), near = document.getElementById('near');
+  for (let x = 0; x < 1920;) { const w = 40 + rnd() * 70, h = 60 + rnd() * 170; mk('rect', {x, y: 728 - h, width: w, height: h, fill: '#24154a', opacity: .75}, far); x += w + 4; }
+  for (let x = -20; x < 1920;) {
+    const w = 55 + rnd() * 90, h = 90 + rnd() * (x > 1100 && x < 1500 ? 330 : 220);
+    mk('rect', {x, y: 728 - h, width: w, height: h, fill: '#0b0918'}, near);
+    for (let wy = 728 - h + 12; wy < 716; wy += 14)
+      for (let wx = x + 8; wx < x + w - 8; wx += 12)
+        if (rnd() < 0.18) mk('rect', {x: wx, y: wy, width: 4, height: 6, fill: rnd() < .7 ? '#ffcf7a' : '#7fe7ff', opacity: .55 + rnd() * .4}, near);
+    x += w + 6;
+  }
+  const palms = document.getElementById('palms');
+  for (const [px, ph, lean] of [[130, 300, 30], [1010, 250, -26], [1250, 330, 22]]) {
+    const top = [px + lean, 728 - ph];
+    mk('path', {d: `M${px - 6},728 Q${px + lean * .3},${728 - ph * .5} ${top[0]},${top[1]} L${top[0] + 6},${top[1]} Q${px + lean * .3 + 8},${728 - ph * .5} ${px + 6},728 Z`}, palms);
+    for (let a = 0; a < 7; a++) {
+      const ang = (-160 + a * 50) * Math.PI / 180, L = 90 + (a % 2) * 25;
+      const ex = top[0] + Math.cos(ang) * L, ey = top[1] + Math.sin(ang) * L * .45 + 40;
+      const cx = top[0] + Math.cos(ang) * L * .5, cy = top[1] - 25;
+      mk('path', {d: `M${top[0]},${top[1]} Q${cx},${cy} ${ex},${ey} Q${cx},${cy + 14} ${top[0]},${top[1] + 6} Z`}, palms);
+    }
+  }
+  const lines = document.getElementById('lines');
+  for (let i = -12; i <= 12; i++) mk('line', {x1: 760 + i * 30, y1: 730, x2: 760 + i * 260, y2: 1080}, lines);
+  for (let k = 0; k < 9; k++) { const y = 730 + Math.pow(k / 8, 2) * 350; mk('line', {x1: 0, y1: y, x2: 1920, y2: y}, lines); }
+</script>
+</body>
+</html>

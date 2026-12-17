@@ -1,0 +1,75 @@
+Third-party notices for Proxy Menu
+==================================
+
+Proxy Menu itself is licensed under the GNU General Public License v3.0 (see LIZENZ-GPL-3.0.txt).
+It contains code and data from the projects below, each under its own licence.
+
+
+1. Kerosene (money functions in src/proxy_wallet.cpp; tracker removal, teleport landing and the place data
+   selection in src/proxy_menu.cpp)
+-------------------------------------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 ACDevkit and the Kerosene contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. ViceHook (the story mission list in src/proxy_story_table.inc; the story tools and saved cars call ViceHook's exports)
+----------------------------------------------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Ethan Aldrich
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+3. GTA VI Landmarks Data (place positions in src/proxy_menu.cpp)
+----------------------------------------------------------------
+"GTA VI Landmarks Data" by gtadb.org and contributors, https://map.gtadb.org,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changes: a selection of places, reformatted, as prepared by Kerosene (data/locations.txt).
+
+
+4. GTA VI NativeDB (mods/shvi/natives/1794606036.json)
+------------------------------------------------------
+From ScriptHook VI (nativedb/db/1794606036/native_table_full.json), licensed under CC BY 4.0.
+
+
+5. CocoGameOver Menu and ScriptHook VI
+--------------------------------------
+GPL-3.0, like Proxy Menu (LIZENZ-GPL-3.0.txt). Their source is part of quellcode.zip.
