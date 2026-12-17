@@ -1,0 +1,9 @@
+Upstream: https://github.com/modpapi/scripthook-vi commit bfb9a3e3b48bc6299fcce8296d1768f9ef941de9 (GPL-3.0). Copied: src/, sdk/, samples/trainer/, nativedb/db/1794606036/native_table_full.json. Unchanged except the change below.
+
+CAMBIO (CocoGameOver, 9 dic 2026): samples/trainer/trainer.hpp - no-clip acepta subir/bajar en vertical (SetNoclipVertical). Marcado con "CocoGameOver" en el codigo.
+CAMBIO 2 (CocoGameOver): trainer.hpp - GiveItemToPlayer(), acceso publico a la entrega de objetos (para el dinero).
+CAMBIO 3 (CocoGameOver): trainer.hpp - el no-clip usa solo la entrada del plugin (el stick via XInput); INPUT_MOVE_UD va al reves bajo larp.
+CAMBIO 4 (CocoGameOver): trainer.hpp - el no-clip acepta GET_GAMEPLAY_CAM_ROT en radianes (asi responde bajo larp).
+CAMBIO 5 (CocoGameOver): trainer.hpp - NearbyObjects(), lista publica de objetos cercanos.
+CAMBIO 6 (CocoGameOver): trainer.hpp - no-clip a nivel: adelante/atras/lados siguen solo el rumbo de la camara (no su inclinacion); SetNoclipStrafe() para moverse de lado.
+CAMBIO 7 (CocoGameOver): trainer.hpp - NearbyVehicles(), lista publica de vehiculos cercanos (incluido el propio).

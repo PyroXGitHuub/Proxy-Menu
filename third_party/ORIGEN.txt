@@ -1,0 +1,2 @@
+MinHook v1.3.4 commit c3fcafdc10146beb5919319d0683e44e3c30d537 (BSD-2)
+Dear ImGui v1.93.0 commit c1aaac65e896a45f81f47a4d68f9959e0f86c859 (MIT)
